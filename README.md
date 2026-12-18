@@ -20,7 +20,33 @@ global markets (Yahoo Finance) **and** Tehran Stock Exchange (TSETMC, Persian sy
 Send a bare symbol (e.g. `AAPL`) and the bot replies with its quote.
 Persian/ASCII digits and Persian keywords (`قیمت`, `نمودار`, `خبر`, `جستجو`, `دیده‌بان`, `هشدار`) are also accepted.
 
-## Deploy on Render (free, no server needed) — recommended
+## Deploy on Vercel (free, NO credit card) — recommended
+
+1. [vercel.com](https://vercel.com) → sign in with GitHub → **Add New → Project** → import `namadban-bot`.
+2. Settings: Framework Preset `Other`, Root Directory `.`, Build Command empty, Output Directory empty.
+3. Environment Variables:
+
+| Key | Value |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | token from @BotFather |
+| `WEBHOOK_SECRET` | any random string (e.g. `namadban-secret-2026`) |
+
+4. Deploy → your URL is `https://<project>.vercel.app`.
+5. Register the webhook (open in a browser):
+
+```
+https://<project>.vercel.app/api/index?action=set&s=<WEBHOOK_SECRET>
+```
+
+Should return `{"ok":true,...}`. Then send `/start` to @Namad_ban_Bot.
+
+Endpoints: `POST /api/index?s=<secret>` (Telegram webhook), `GET /api/index` (health),
+`GET /api/index?action=del&s=<secret>` (delete webhook).
+
+Note: on Vercel there is no background thread, so price alerts are evaluated on each
+incoming update (and watchlists/alerts live in `/tmp`, reset on cold start).
+
+## Deploy on Render (requires a card for verification)
 
 1. Push this folder to a GitHub repo (or upload as a zip via Render's "Public Git repository").
 2. Render → **New + → Web Service** → connect the repo.
